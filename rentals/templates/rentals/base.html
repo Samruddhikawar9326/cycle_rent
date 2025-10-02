@@ -1,0 +1,92 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cycle Rental</title>
+  <link rel="stylesheet" href="/static/rentals/styles.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      padding: 1.2rem 0 1rem 0;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+    header a {
+      color: #3b4cca;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    header a:hover {
+      color: #2a357a;
+      text-decoration: underline;
+    }
+    main {
+      flex: 1;
+      max-width: 1100px;
+      margin: 2rem auto 2rem auto;
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(59,76,202,0.10);
+      padding: 2.5rem 2rem;
+      min-height: 60vh;
+    }
+    .messages {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1.5rem;
+    }
+    .messages li {
+      background: #f7f9fc;
+      color: #222;
+      border-radius: 8px;
+      padding: 0.7rem 1.2rem;
+      margin-bottom: 0.7rem;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(59,76,202,0.08);
+    }
+    footer {
+      background: #fff;
+      text-align: center;
+      padding: 1rem 0;
+      color: #888;
+      font-size: 1rem;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+      border-radius: 0 0 18px 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="/">Book Your Ride</a></h1>
+  </header>
+  <main>
+    {% if messages %}
+      <ul class="messages">
+      {% for m in messages %}
+        <li class="{{ m.tags }}">{{ m }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>&copy; 2025 Cycle Rental</p>
+  </footer>
+</body>
+</html>

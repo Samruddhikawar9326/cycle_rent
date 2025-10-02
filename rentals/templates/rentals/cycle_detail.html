@@ -1,0 +1,88 @@
+{% extends 'rentals/base.html' %}
+{% block content %}
+
+<h2>Book Cycle: {{ cycle.name }}</h2>
+{% if cycle.image %}
+    <img src="{{ cycle.image.url }}" alt="{{ cycle.name }}" style="max-width:300px; height:auto; border-radius:3px;">
+{% endif %}
+<ul>
+    {% if cycle.cycle_type %}
+        <li><strong>Type:</strong> {{ cycle.cycle_type }}</li>
+    {% endif %}
+    {% if cycle.brand %}
+        <li><strong>Brand:</strong> {{ cycle.brand }}</li>
+    {% endif %}
+    <li><strong>Price per day:</strong> ₹{{ cycle.price_per_day }}</li>
+    {% if cycle.description %}
+        <li><strong>Description:</strong> {{ cycle.description }}</li>
+    {% endif %}
+</ul>
+
+<!-- Booking Form -->
+<form method="post">
+    {% csrf_token %}
+    <div class="confirm-container">
+  <p>Are you sure you want to book this cycle?</p>
+  <div class="button-group">
+    <button type="submit" class="confirm-btn">Confirm Booking</button>
+    <a href="{% url 'cycle_list' %}" class="cancel-btn">Cancel</a>
+  </div>
+</div>
+
+<style>
+  .confirm-container {
+    display: flex;
+    justify-content: space-between; /* text on left, buttons on right */
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .confirm-container p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .button-group {
+    display: flex;
+    gap: 10px; /* space between Confirm and Cancel */
+  }
+
+  .confirm-btn {
+    padding: 10px 20px;
+    background-color: #28a745; /* green */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .confirm-btn:hover {
+    background-color: #1e7e34; /* darker green */
+  }
+
+  .cancel-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #dc3545; /* red */
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .cancel-btn:hover {
+    background-color: #a71d2a; /* darker red */
+  }
+</style>
+
+   
+</form>
+<a href="{% url 'cycle_list' %}">← Back to list</a>
+
+{% endblock %}

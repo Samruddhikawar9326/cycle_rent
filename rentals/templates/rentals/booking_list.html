@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bookings</title>
+</head>
+<body>
+    <h1>All Bookings</h1>
+
+    {% if bookings %}
+        <ul>
+            {% for booking in bookings %}
+                <li>
+                    {{ booking.user.username }} booked {{ booking.cycle.name }}
+                    from {{ booking.start_date }} to {{ booking.end_date }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+            <div class="empty-msg">No bookings found.</div>
+        {% endif %}
+
+    <style>
+    body {
+        background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 600px;
+        margin: 4rem auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(59,76,202,0.10);
+        padding: 2.5rem 2rem 2rem 2rem;
+        text-align: center;
+    }
+    h1 {
+        color: #3b4cca;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    .empty-msg {
+        color: #d32f2f;
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+    .back-btn {
+        display: inline-block;
+        background: #3b4cca;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.8rem 1.8rem;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+        margin-top: 1rem;
+    }
+    .back-btn:hover {
+        background: #2a357a;
+    }
+    </style>
+
+    <div class="container">
+        <h1>All Bookings</h1>
+        <div class="empty-msg">No bookings found.</div>
+        <a href="{% url 'home' %}" class="back-btn">Back to Home</a>
+    </div>
+</body>
+</html>

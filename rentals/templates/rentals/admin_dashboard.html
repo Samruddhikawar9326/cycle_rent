@@ -1,0 +1,97 @@
+
+</html>
+
+{% extends 'rentals/base.html' %}
+{% block content %}
+<style>
+.dashboard-card {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(59,76,202,0.10);
+    padding: 2.5rem 2rem 2rem 2rem;
+}
+h2 {
+    color: #222;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+th, td {
+    padding: 0.9rem 0.7rem;
+    text-align: left;
+}
+th {
+    background: #3b4cca;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    font-size: 1.05rem;
+}
+tr {
+    background: #f7f9fc;
+}
+tr:nth-child(even) {
+    background: #e0eafc;
+}
+td {
+    color: #222;
+    font-size: 1rem;
+    border-bottom: 1px solid #bfc8e6;
+}
+.empty-row td {
+    text-align: center;
+    color: #d32f2f;
+    font-size: 1.1rem;
+    padding: 2rem 0;
+}
+.details-link {
+    color: #3b4cca;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.details-link:hover {
+    color: #2a357a;
+    text-decoration: underline;
+}
+</style>
+
+<div class="dashboard-card">
+    <h2>Admin Dashboard — Confirmed Bookings</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>User</th>
+                <th>Phone</th>
+                <th>Cycle</th>
+                <th>Dates</th>
+                <th>Total</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.id }}</td>
+                <td>{{ booking.user.username }}</td>
+                <td>{{ booking.user.profile.phone_number }}</td>
+                <td>{{ booking.cycle.title }}</td>
+                <td>{{ booking.start_date }} - {{ booking.end_date }}</td>
+                <td>₹{{ booking.total_price }}</td>
+                <td><a href="{% url 'cycle_detail' booking.cycle.slug %}" class="details-link">View Cycle</a></td>
+            </tr>
+        {% empty %}
+            <tr class="empty-row"><td colspan="7">No confirmed bookings yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

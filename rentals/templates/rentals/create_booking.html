@@ -1,0 +1,198 @@
+
+{% extends 'rentals/base.html' %}
+{% block content %}
+
+<style>
+.booking-card {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(59,76,202,0.10);
+    padding: 2.5rem 2rem 2rem 2rem;
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+.cycle-img {
+    width: 320px;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #f7f9fc;
+    box-shadow: 0 2px 8px rgba(59,76,202,0.08);
+}
+.booking-info {
+    flex: 1;
+}
+.booking-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 1rem;
+}
+.booking-meta {
+    font-size: 1.05rem;
+    color: #3b4cca;
+    margin-bottom: 0.5rem;
+}
+.booking-desc {
+    color: #444;
+    margin-bottom: 1.2rem;
+}
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: #3b4cca;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: #2a357a;
+    text-decoration: underline;
+}
+.booking-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: flex-end;
+}
+.action-btn {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+.action-btn.cancel {
+    background: #d32f2f;
+}
+.action-btn:hover {
+    background: #218838;
+}
+.action-btn.cancel:hover {
+    background: #a31515;
+}
+</style>
+
+
+
+<style>
+.booking-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+.booking-card {
+    max-width: 650px;
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(59,76,202,0.10);
+    padding: 2rem 2rem 2rem 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+.cycle-img {
+    width: 180px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #f7f9fc;
+    box-shadow: 0 2px 8px rgba(59,76,202,0.08);
+}
+.booking-info {
+    flex: 1;
+}
+.booking-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 0.7rem;
+}
+.booking-meta {
+    font-size: 1rem;
+    color: #3b4cca;
+    margin-bottom: 0.3rem;
+}
+.booking-desc {
+    color: #444;
+    margin-bottom: 1rem;
+    font-size: 0.98rem;
+}
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.2rem;
+    color: #3b4cca;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: #2a357a;
+    text-decoration: underline;
+}
+.booking-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    justify-content: flex-end;
+}
+.action-btn {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+.action-btn.cancel {
+    background: #d32f2f;
+}
+.action-btn:hover {
+    background: #218838;
+}
+.action-btn.cancel:hover {
+    background: #a31515;
+}
+</style>
+
+<div class="booking-center">
+  <div class="booking-card">
+      {% if cycle.image %}
+          <img src="{{ cycle.image.url }}" alt="{{ cycle.name }}" class="cycle-img">
+      {% endif %}
+      <div class="booking-info">
+          <div class="booking-title">Book Cycle: {{ cycle.name }}</div>
+          <div class="booking-meta"><strong>Price per day:</strong> ₹{{ cycle.price_per_day }}</div>
+          <div class="booking-meta">
+              {% if cycle.cycle_type %}<span><strong>Type:</strong> {{ cycle.cycle_type }}</span>{% endif %}
+              {% if cycle.brand %}<span style="margin-left:1.5rem;"><strong>Brand:</strong> {{ cycle.brand }}</span>{% endif %}
+          </div>
+          <div class="booking-desc"><strong>Description:</strong> {{ cycle.description|default:'No description available' }}</div>
+          <a href="{% url 'cycle_list' %}" class="back-link">← Back to list</a>
+          <form method="post">
+              {% csrf_token %}
+              <p style="margin-top:1.2rem; font-weight:500; color:#222;">Are you sure you want to book this cycle?</p>
+              <div class="booking-actions">
+                  <button type="submit" class="action-btn">Confirm Booking</button>
+                  <a href="{% url 'cycle_list' %}" class="action-btn cancel">Cancel</a>
+              </div>
+          </form>
+      </div>
+  </div>
+</div>
+
+{% endblock %}

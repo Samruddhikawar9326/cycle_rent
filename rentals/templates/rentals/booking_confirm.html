@@ -1,0 +1,13 @@
+{% extends 'rentals/base.html' %}
+{% block content %}
+
+<h1>Booking Confirmed!</h1>
+
+<p>You have successfully booked <strong>{{ booking.cycle.name }}</strong>.</p>
+<p><strong>Price per day:</strong> ₹{{ booking.cycle.price_per_day }}</p>
+<p><strong>Booking ID:</strong> {{ booking.id }}</p>
+
+<a href="{% url 'cycle_list' %}">← Back to cycles list</a>
+
+
+{% endblock %}

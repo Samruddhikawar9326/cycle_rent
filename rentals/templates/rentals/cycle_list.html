@@ -1,0 +1,106 @@
+
+{% extends 'rentals/base.html' %}
+{% block content %}
+
+<style>
+body {
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.cycle-list {
+    max-width: 900px;
+    margin: 2rem auto;
+}
+.cycle-card {
+    display: flex;
+    align-items: flex-start;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(59,76,202,0.10);
+    margin-bottom: 2rem;
+    padding: 1.5rem 2rem;
+    gap: 2rem;
+}
+.cycle-img {
+    width: 220px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #f7f9fc;
+    box-shadow: 0 2px 8px rgba(59,76,202,0.08);
+}
+.cycle-info {
+    flex: 1;
+}
+.cycle-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #222;
+}
+.cycle-price {
+    font-size: 1.05rem;
+    color: #3b4cca;
+    margin-bottom: 0.5rem;
+}
+.cycle-desc {
+    color: #444;
+    margin-bottom: 1.2rem;
+}
+.cycle-meta {
+    font-size: 0.98rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+.cycle-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.action-btn {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+.action-btn:hover {
+    background: #218838;
+}
+</style>
+
+<h1 style="color:#3b4cca; font-size:2rem; font-weight:700; margin-bottom:2rem;">Available Cycles</h1>
+
+<div class="cycle-list">
+    {% for cycle in cycles %}
+        <div class="cycle-card">
+            {% if cycle.image %}
+                <img src="{{ cycle.image.url }}" alt="{{ cycle.name }}" class="cycle-img">
+            {% endif %}
+            <div class="cycle-info">
+                <div class="cycle-title">{{ cycle.name }}</div>
+                <div class="cycle-price"><strong>Price per day:</strong> ₹{{ cycle.price_per_day }}</div>
+                <div class="cycle-meta">
+                    {% if cycle.cycle_type %}<span><strong>Type:</strong> {{ cycle.cycle_type }}</span>{% endif %}
+                    {% if cycle.brand %}<span style="margin-left:1.5rem;"><strong>Brand:</strong> {{ cycle.brand }}</span>{% endif %}
+                </div>
+                <div class="cycle-desc">{{ cycle.description|default:'No description available' }}</div>
+                <div class="cycle-actions">
+                    <a href="{% url 'cycle_detail' cycle.id %}" class="action-btn">View Details</a>
+                    <a href="{% url 'cycle_detail' cycle.id %}" class="action-btn">Select</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No cycles available right now.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
